@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="uz">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -14,7 +14,6 @@
 
     :root {
       --bg: #060913;
-      --surface: #0c1222;
       --card: #121b30;
       --card-hover: #182542;
       --border: #233152;
@@ -29,70 +28,65 @@
       font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
       background: radial-gradient(circle at top left, #0e1933, var(--bg) 55%);
       color: var(--text);
-      height: 100vh;
-      overflow: hidden;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 28px;
     }
 
 
-    .hidden {
-      display: none !important;
-    }
-
-
-    .home-screen {
-      height: 100vh;
-      padding: 40px 48px;
+    .container {
+      width: 100%;
+      max-width: 1240px;
       display: flex;
       flex-direction: column;
-      justify-content: center;
-      gap: 32px;
-      max-width: 1320px;
-      margin: 0 auto;
+      gap: 24px;
     }
 
 
     .hero {
-      background: linear-gradient(135deg, rgba(34, 211, 238, 0.12), rgba(18, 27, 48, 0.9));
+      background: linear-gradient(135deg, rgba(34, 211, 238, 0.12), rgba(18, 27, 48, 0.92));
       border: 1px solid rgba(34, 211, 238, 0.35);
       border-radius: 22px;
-      padding: 26px 30px;
+      padding: 24px 28px;
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 20px;
+      gap: 16px;
     }
 
 
     .logo-wrap {
       display: flex;
       align-items: center;
-      gap: 18px;
+      gap: 16px;
     }
 
 
     .logo-badge {
-      width: 58px;
-      height: 58px;
+      width: 56px;
+      height: 56px;
       border-radius: 16px;
       background: linear-gradient(135deg, #22d3ee, #6366f1);
       color: #060913;
-      font-size: 30px;
+      font-size: 28px;
       font-weight: 800;
       display: grid;
       place-items: center;
-      box-shadow: 0 10px 28px rgba(34, 211, 238, 0.3);
     }
 
 
     .logo-row {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
     }
 
 
     .logo-text {
-      font-size: 32px;
+      font-size: 30px;
       letter-spacing: -0.5px;
     }
 
@@ -115,44 +109,55 @@
     }
 
 
-    .session-pill {
+    .search-bar {
       display: flex;
-      align-items: center;
-      gap: 8px;
-      background: rgba(52, 211, 153, 0.12);
-      border: 1px solid rgba(52, 211, 153, 0.35);
-      color: var(--mint);
-      padding: 8px 14px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 600;
-      white-space: nowrap;
+      gap: 10px;
     }
 
 
-    .session-pill .dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--mint);
+    .search-bar input {
+      flex: 1;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 18px;
+      color: var(--text);
+      font-size: 15px;
+      outline: none;
+    }
+
+
+    .search-bar input:focus {
+      border-color: var(--cyan);
+    }
+
+
+    .search-bar button {
+      background: linear-gradient(135deg, #22d3ee, #6366f1);
+      color: #060913;
+      border: none;
+      border-radius: 14px;
+      padding: 0 22px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
     }
 
 
     .cards-grid {
       display: grid;
       grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 18px;
+      gap: 16px;
     }
 
 
     .site-card {
+      text-decoration: none;
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 20px;
       padding: 22px;
-      text-align: left;
       color: var(--text);
-      cursor: pointer;
       display: flex;
       flex-direction: column;
       gap: 12px;
@@ -199,7 +204,7 @@
     }
 
 
-    .site-card .domain {
+    .domain {
       margin-top: auto;
       display: inline-block;
       width: fit-content;
@@ -211,275 +216,96 @@
     }
 
 
-    .browser-screen {
-      height: 100vh;
-      display: flex;
-      flex-direction: column;
-    }
-
-
-    .nav-bar {
-      height: 50px;
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
-      padding: 0 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-    }
-
-
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-
-    .nav-btn {
-      background: var(--card);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 7px 14px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-
-    .nav-btn:hover {
-      background: var(--card-hover);
-      border-color: var(--cyan);
-    }
-
-
-    .nav-btn.primary {
-      color: var(--cyan);
-      border-color: rgba(34, 211, 238, 0.4);
-    }
-
-
-    .url-pill {
-      flex: 1;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 7px 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 13px;
-      overflow: hidden;
-    }
-
-
-    .loading-text {
-      color: var(--cyan);
-      font-size: 12px;
-    }
-
-
-    #ziyo-webview {
-      flex: 1;
-      width: 100%;
-      height: 100%;
-      border: none;
-    }
-
-
-    @media (max-width: 1000px) {
+    @media (max-width: 960px) {
       .cards-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+
+    @media (max-width: 540px) {
+      .cards-grid {
+        grid-template-columns: 1fr;
       }
     }
   </style>
 </head>
 <body>
-  <main id="home-screen" class="home-screen">
+  <main class="container">
     <header class="hero">
       <div class="logo-wrap">
         <div class="logo-badge">Z</div>
         <div>
           <div class="logo-row">
             <h1 class="logo-text">ziyo_ai</h1>
-            <span class="badge">MINI-BRAUZER</span>
+            <span class="badge">WEB LAUNCHER</span>
           </div>
-          <p class="subtitle">Tashqi brauzerlarsiz, ichki Chromium oynasida ishlaydi</p>
+          <p class="subtitle">Quick dark-mode launcher for your favorite platforms</p>
         </div>
-      </div>
-      <div class="session-pill">
-        <span class="dot"></span>
-        Sessiya va cookie saqlanadi
       </div>
     </header>
 
 
-    <section class="cards-grid" aria-label="Asosiy saytlar">
-      <button class="site-card instagram" data-url="https://www.instagram.com/" data-name="Instagram">
+    <form class="search-bar" id="url-form">
+      <input type="text" id="url-input" placeholder="Enter URL or search (e.g. github.com)..." autocomplete="off" />
+      <button type="submit">Open</button>
+    </form>
+
+
+    <section class="cards-grid">
+      <a class="site-card instagram" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">
         <div class="card-icon">IG</div>
         <h2>Instagram</h2>
-        <p>Reels, Stories va Direct</p>
+        <p>Reels, Stories &amp; Direct</p>
         <span class="domain">instagram.com</span>
-      </button>
+      </a>
 
 
-      <button class="site-card roblox" data-url="https://www.roblox.com/" data-name="Roblox">
+      <a class="site-card roblox" href="https://www.roblox.com/" target="_blank" rel="noopener noreferrer">
         <div class="card-icon">RB</div>
         <h2>Roblox</h2>
-        <p>O‘yinlar va avatarlar</p>
+        <p>Games &amp; Avatars</p>
         <span class="domain">roblox.com</span>
-      </button>
+      </a>
 
 
-      <button class="site-card telegram" data-url="https://telegram.org/" data-name="Telegram">
+      <a class="site-card telegram" href="https://telegram.org/" target="_blank" rel="noopener noreferrer">
         <div class="card-icon">TG</div>
         <h2>Telegram</h2>
-        <p>Tezkor xabarlar va kanallar</p>
+        <p>Fast Messaging &amp; Channels</p>
         <span class="domain">telegram.org</span>
-      </button>
+      </a>
 
 
-      <button class="site-card whatsapp" data-url="https://whatsapp.com/" data-name="WhatsApp">
+      <a class="site-card whatsapp" href="https://whatsapp.com/" target="_blank" rel="noopener noreferrer">
         <div class="card-icon">WA</div>
         <h2>WhatsApp</h2>
-        <p>Shaxsiy chat va qo‘ng‘iroqlar</p>
+        <p>Private Chat &amp; Calls</p>
         <span class="domain">whatsapp.com</span>
-      </button>
+      </a>
 
 
-      <button class="site-card tiktok" data-url="https://www.tiktok.com/" data-name="TikTok">
+      <a class="site-card tiktok" href="https://www.tiktok.com/" target="_blank" rel="noopener noreferrer">
         <div class="card-icon">TT</div>
         <h2>TikTok</h2>
-        <p>Trendlar va qisqa videolar</p>
+        <p>Trending Short Videos</p>
         <span class="domain">tiktok.com</span>
-      </button>
+      </a>
     </section>
   </main>
 
 
-  <section id="browser-screen" class="browser-screen hidden">
-    <nav class="nav-bar">
-      <div class="nav-actions">
-        <button id="btn-home" class="nav-btn primary">&#8962; Bosh sahifa</button>
-        <button id="btn-back" class="nav-btn">&#8592; Orqaga</button>
-        <button id="btn-refresh" class="nav-btn">&#8635; Yangilash</button>
-      </div>
-      <div class="url-pill">
-        <span id="current-site-name">ziyo_ai</span>
-        <span id="loading-indicator" class="loading-text hidden">Yuklanmoqda...</span>
-      </div>
-    </nav>
-
-
-    <webview
-      id="ziyo-webview"
-      partition="persist:ziyo_ai"
-      src="about:blank"
-      allowpopups
-    ></webview>
-  </section>
-
-
   <script>
-    const homeScreen = document.getElementById('home-screen');
-    const browserScreen = document.getElementById('browser-screen');
-    const webview = document.getElementById('ziyo-webview');
-    const btnHome = document.getElementById('btn-home');
-    const btnBack = document.getElementById('btn-back');
-    const btnRefresh = document.getElementById('btn-refresh');
-    const currentSiteName = document.getElementById('current-site-name');
-    const loadingIndicator = document.getElementById('loading-indicator');
-
-
-    let isWebviewReady = false;
-    let pendingUrl = null;
-
-
-    function openSite(url, name) {
-      homeScreen.classList.add('hidden');
-      browserScreen.classList.remove('hidden');
-      currentSiteName.textContent = name;
-      loadingIndicator.classList.remove('hidden');
-
-
-      if (isWebviewReady) {
-        webview.loadURL(url);
-      } else if (!webview.getAttribute('src') || webview.getAttribute('src') === 'about:blank') {
-        pendingUrl = null;
-        webview.setAttribute('src', url);
-      } else {
-        pendingUrl = url;
-      }
-    }
-
-
-    webview.addEventListener('dom-ready', () => {
-      isWebviewReady = true;
-      if (pendingUrl) {
-        const nextUrl = pendingUrl;
-        pendingUrl = null;
-        webview.loadURL(nextUrl);
-      }
-      btnBack.disabled = !webview.canGoBack();
-    });
-
-
-    document.querySelectorAll('.site-card').forEach((card) => {
-      card.addEventListener('click', () => {
-        openSite(card.dataset.url, card.dataset.name);
-      });
-    });
-
-
-    btnHome.addEventListener('click', () => {
-      browserScreen.classList.add('hidden');
-      homeScreen.classList.remove('hidden');
-    });
-
-
-    btnBack.addEventListener('click', () => {
-      if (isWebviewReady && webview.canGoBack()) {
-        webview.goBack();
-      } else {
-        browserScreen.classList.add('hidden');
-        homeScreen.classList.remove('hidden');
-      }
-    });
-
-
-    btnRefresh.addEventListener('click', () => {
-      if (isWebviewReady) {
-        webview.reload();
-      }
-    });
-
-
-    webview.addEventListener('did-start-loading', () => {
-      loadingIndicator.classList.remove('hidden');
-    });
-
-
-    webview.addEventListener('did-stop-loading', () => {
-      loadingIndicator.classList.add('hidden');
-      if (isWebviewReady) {
-        btnBack.disabled = !webview.canGoBack();
-      }
-    });
-
-
-    webview.addEventListener('did-fail-load', (e) => {
-      if (e.isMainFrame && e.errorCode !== -3) {
-        loadingIndicator.classList.add('hidden');
-      }
-    });
-
-
-    webview.addEventListener('page-title-updated', (e) => {
-      if (e.title) {
-        currentSiteName.textContent = e.title;
-      }
+    document.getElementById('url-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const raw = document.getElementById('url-input').value.trim();
+      if (!raw) return;
+      const url = /^https?:\/\//i.test(raw)
+        ? raw
+        : (raw.includes('.') && !raw.includes(' ')
+            ? 'https://' + raw
+            : 'https://www.google.com/search?q=' + encodeURIComponent(raw));
+      window.open(url, '_blank', 'noopener,noreferrer');
     });
   </script>
 </body>
