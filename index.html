@@ -1,86 +1,486 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="uz">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Shortcut Web Saya</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background-color: #1e1e2e; /* Warna background gelap keren */
-            display: flex;
-            justify-content: center;
-            padding-top: 50px;
-        }
-        .container {
-            display: flex;
-            gap: 20px;
-            flex-wrap: wrap;
-            max-width: 600px;
-            justify-content: center;
-        }
-        /* Desain Kotak Shortcut */
-        .shortcut-card {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            width: 110px;
-            height: 110px;
-            background: #2b2b3d;
-            border-radius: 16px;
-            text-decoration: none;
-            color: white;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
-            transition: all 0.2s ease;
-        }
-        .shortcut-card:hover {
-            transform: translateY(-5px);
-            background: #3b3b52;
-        }
-        .shortcut-card img {
-            width: 42px;
-            height: 42px;
-            border-radius: 8px;
-            margin-bottom: 10px;
-        }
-        .shortcut-card span {
-            font-size: 13px;
-            font-weight: 500;
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ziyo_ai</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+
+    :root {
+      --bg: #060913;
+      --surface: #0c1222;
+      --card: #121b30;
+      --card-hover: #182542;
+      --border: #233152;
+      --cyan: #22d3ee;
+      --mint: #34d399;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top left, #0e1933, var(--bg) 55%);
+      color: var(--text);
+      height: 100vh;
+      overflow: hidden;
+    }
+
+
+    .hidden {
+      display: none !important;
+    }
+
+
+    .home-screen {
+      height: 100vh;
+      padding: 40px 48px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 32px;
+      max-width: 1320px;
+      margin: 0 auto;
+    }
+
+
+    .hero {
+      background: linear-gradient(135deg, rgba(34, 211, 238, 0.12), rgba(18, 27, 48, 0.9));
+      border: 1px solid rgba(34, 211, 238, 0.35);
+      border-radius: 22px;
+      padding: 26px 30px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+
+    .logo-wrap {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+
+    .logo-badge {
+      width: 58px;
+      height: 58px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #22d3ee, #6366f1);
+      color: #060913;
+      font-size: 30px;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 10px 28px rgba(34, 211, 238, 0.3);
+    }
+
+
+    .logo-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+
+    .logo-text {
+      font-size: 32px;
+      letter-spacing: -0.5px;
+    }
+
+
+    .badge {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--cyan);
+      background: rgba(34, 211, 238, 0.14);
+      border: 1px solid rgba(34, 211, 238, 0.35);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+
+    .subtitle {
+      color: var(--muted);
+      margin-top: 6px;
+      font-size: 14px;
+    }
+
+
+    .session-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(52, 211, 153, 0.12);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      color: var(--mint);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+
+    .session-pill .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--mint);
+    }
+
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+
+    .site-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 22px;
+      text-align: left;
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+    }
+
+
+    .site-card:hover {
+      transform: translateY(-4px);
+      background: var(--card-hover);
+      border-color: var(--cyan);
+    }
+
+
+    .card-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 18px;
+      color: #ffffff;
+    }
+
+
+    .instagram .card-icon { background: linear-gradient(135deg, #f58529, #dd2a7b, #8134af); }
+    .roblox .card-icon    { background: linear-gradient(135deg, #00a2ff, #2563eb); }
+    .telegram .card-icon  { background: linear-gradient(135deg, #2aabee, #229ed9); }
+    .whatsapp .card-icon  { background: linear-gradient(135deg, #25d366, #128c7e); }
+    .tiktok .card-icon    { background: linear-gradient(135deg, #25f4ee, #fe2c55); }
+
+
+    .site-card h2 {
+      font-size: 19px;
+      font-weight: 700;
+    }
+
+
+    .site-card p {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+
+    .site-card .domain {
+      margin-top: auto;
+      display: inline-block;
+      width: fit-content;
+      font-size: 12px;
+      color: var(--cyan);
+      background: rgba(34, 211, 238, 0.1);
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+
+
+    .browser-screen {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+
+    .nav-bar {
+      height: 50px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 0 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+
+    .nav-btn {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 7px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+
+    .nav-btn:hover {
+      background: var(--card-hover);
+      border-color: var(--cyan);
+    }
+
+
+    .nav-btn.primary {
+      color: var(--cyan);
+      border-color: rgba(34, 211, 238, 0.4);
+    }
+
+
+    .url-pill {
+      flex: 1;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 7px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      overflow: hidden;
+    }
+
+
+    .loading-text {
+      color: var(--cyan);
+      font-size: 12px;
+    }
+
+
+    #ziyo-webview {
+      flex: 1;
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+
+    @media (max-width: 1000px) {
+      .cards-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+  </style>
 </head>
 <body>
+  <main id="home-screen" class="home-screen">
+    <header class="hero">
+      <div class="logo-wrap">
+        <div class="logo-badge">Z</div>
+        <div>
+          <div class="logo-row">
+            <h1 class="logo-text">ziyo_ai</h1>
+            <span class="badge">MINI-BRAUZER</span>
+          </div>
+          <p class="subtitle">Tashqi brauzerlarsiz, ichki Chromium oynasida ishlaydi</p>
+        </div>
+      </div>
+      <div class="session-pill">
+        <span class="dot"></span>
+        Sessiya va cookie saqlanadi
+      </div>
+    </header>
 
-<div class="container">
 
-    <!-- 1. Shortcut YouTube -->
-    <a href="https://www.youtube.com" target="_blank" class="shortcut-card">
-        <img src="https://www.google.com/s2/favicons?domain=youtube.com&sz=64" alt="YouTube">
-        <span>YouTube</span>
-    </a>
+    <section class="cards-grid" aria-label="Asosiy saytlar">
+      <button class="site-card instagram" data-url="https://www.instagram.com/" data-name="Instagram">
+        <div class="card-icon">IG</div>
+        <h2>Instagram</h2>
+        <p>Reels, Stories va Direct</p>
+        <span class="domain">instagram.com</span>
+      </button>
 
-    <!-- 2. Shortcut Google -->
-    <a href="https://www.google.com" target="_blank" class="shortcut-card">
-        <img src="https://www.google.com/s2/favicons?domain=google.com&sz=64" alt="Google">
-        <span>Google</span>
-    </a>
 
-    <!-- 3. Shortcut Spotify -->
-    <a href="https://open.spotify.com" target="_blank" class="shortcut-card">
-        <img src="https://www.google.com/s2/favicons?domain=spotify.com&sz=64" alt="Spotify">
-        <span>Spotify</span>
-    </a>
+      <button class="site-card roblox" data-url="https://www.roblox.com/" data-name="Roblox">
+        <div class="card-icon">RB</div>
+        <h2>Roblox</h2>
+        <p>O‘yinlar va avatarlar</p>
+        <span class="domain">roblox.com</span>
+      </button>
 
-    <!-- 4. Shortcut Canva -->
-    <a href="https://www.canva.com" target="_blank" class="shortcut-card">
-        <img src="https://www.google.com/s2/favicons?domain=canva.com&sz=64" alt="Canva">
-        <span>Canva</span>
-    </a>
 
-    <!-- KALAU MAU NAMBAH LAGI, TINGGAL PASTE DI SINI -->
+      <button class="site-card telegram" data-url="https://telegram.org/" data-name="Telegram">
+        <div class="card-icon">TG</div>
+        <h2>Telegram</h2>
+        <p>Tezkor xabarlar va kanallar</p>
+        <span class="domain">telegram.org</span>
+      </button>
 
-</div>
 
+      <button class="site-card whatsapp" data-url="https://whatsapp.com/" data-name="WhatsApp">
+        <div class="card-icon">WA</div>
+        <h2>WhatsApp</h2>
+        <p>Shaxsiy chat va qo‘ng‘iroqlar</p>
+        <span class="domain">whatsapp.com</span>
+      </button>
+
+
+      <button class="site-card tiktok" data-url="https://www.tiktok.com/" data-name="TikTok">
+        <div class="card-icon">TT</div>
+        <h2>TikTok</h2>
+        <p>Trendlar va qisqa videolar</p>
+        <span class="domain">tiktok.com</span>
+      </button>
+    </section>
+  </main>
+
+
+  <section id="browser-screen" class="browser-screen hidden">
+    <nav class="nav-bar">
+      <div class="nav-actions">
+        <button id="btn-home" class="nav-btn primary">&#8962; Bosh sahifa</button>
+        <button id="btn-back" class="nav-btn">&#8592; Orqaga</button>
+        <button id="btn-refresh" class="nav-btn">&#8635; Yangilash</button>
+      </div>
+      <div class="url-pill">
+        <span id="current-site-name">ziyo_ai</span>
+        <span id="loading-indicator" class="loading-text hidden">Yuklanmoqda...</span>
+      </div>
+    </nav>
+
+
+    <webview
+      id="ziyo-webview"
+      partition="persist:ziyo_ai"
+      src="about:blank"
+      allowpopups
+    ></webview>
+  </section>
+
+
+  <script>
+    const homeScreen = document.getElementById('home-screen');
+    const browserScreen = document.getElementById('browser-screen');
+    const webview = document.getElementById('ziyo-webview');
+    const btnHome = document.getElementById('btn-home');
+    const btnBack = document.getElementById('btn-back');
+    const btnRefresh = document.getElementById('btn-refresh');
+    const currentSiteName = document.getElementById('current-site-name');
+    const loadingIndicator = document.getElementById('loading-indicator');
+
+
+    let isWebviewReady = false;
+    let pendingUrl = null;
+
+
+    function openSite(url, name) {
+      homeScreen.classList.add('hidden');
+      browserScreen.classList.remove('hidden');
+      currentSiteName.textContent = name;
+      loadingIndicator.classList.remove('hidden');
+
+
+      if (isWebviewReady) {
+        webview.loadURL(url);
+      } else if (!webview.getAttribute('src') || webview.getAttribute('src') === 'about:blank') {
+        pendingUrl = null;
+        webview.setAttribute('src', url);
+      } else {
+        pendingUrl = url;
+      }
+    }
+
+
+    webview.addEventListener('dom-ready', () => {
+      isWebviewReady = true;
+      if (pendingUrl) {
+        const nextUrl = pendingUrl;
+        pendingUrl = null;
+        webview.loadURL(nextUrl);
+      }
+      btnBack.disabled = !webview.canGoBack();
+    });
+
+
+    document.querySelectorAll('.site-card').forEach((card) => {
+      card.addEventListener('click', () => {
+        openSite(card.dataset.url, card.dataset.name);
+      });
+    });
+
+
+    btnHome.addEventListener('click', () => {
+      browserScreen.classList.add('hidden');
+      homeScreen.classList.remove('hidden');
+    });
+
+
+    btnBack.addEventListener('click', () => {
+      if (isWebviewReady && webview.canGoBack()) {
+        webview.goBack();
+      } else {
+        browserScreen.classList.add('hidden');
+        homeScreen.classList.remove('hidden');
+      }
+    });
+
+
+    btnRefresh.addEventListener('click', () => {
+      if (isWebviewReady) {
+        webview.reload();
+      }
+    });
+
+
+    webview.addEventListener('did-start-loading', () => {
+      loadingIndicator.classList.remove('hidden');
+    });
+
+
+    webview.addEventListener('did-stop-loading', () => {
+      loadingIndicator.classList.add('hidden');
+      if (isWebviewReady) {
+        btnBack.disabled = !webview.canGoBack();
+      }
+    });
+
+
+    webview.addEventListener('did-fail-load', (e) => {
+      if (e.isMainFrame && e.errorCode !== -3) {
+        loadingIndicator.classList.add('hidden');
+      }
+    });
+
+
+    webview.addEventListener('page-title-updated', (e) => {
+      if (e.title) {
+        currentSiteName.textContent = e.title;
+      }
+    });
+  </script>
 </body>
 </html>
